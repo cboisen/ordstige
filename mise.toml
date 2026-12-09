@@ -1,3 +1,9 @@
+[tools]
+uv = "latest"
+
+[settings]
+python.uv_venv_auto = "create|source"
+
 [tasks.clean]
 description = "Generate five-letter-words.txt from dictionary.txt"
 run = "go run ./cmd/clean > five-letter-words.txt"
@@ -5,3 +11,11 @@ run = "go run ./cmd/clean > five-letter-words.txt"
 [tasks.neighbors]
 description = "Calculate word neighbors"
 run = "go run ./cmd/neighbors"
+
+[tasks.setup]
+description = "Install Python dependencies into .venv"
+run = "uv sync"
+
+[tasks.notebook]
+description = "Launch Jupyter Notebook for ordstige.ipynb"
+run = "uv run jupyter notebook ordstige.ipynb"
